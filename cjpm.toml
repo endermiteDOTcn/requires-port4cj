@@ -5,6 +5,11 @@
   version = "1.0.0"
   target-dir = "target"
   output-type = "static"
+  repository = "https://github.com/endermiteDOTcn/requires-port4cj"
+  homepage = "https://github.com/endermiteDOTcn/requires-port4cj"
+  documentation = "https://github.com/endermiteDOTcn/requires-port4cj/blob/main/doc/feature_api.md"
+  tag = ["url", "port", "protocol", "requires-port"]
+  license = ["MIT"]
   compile-option = ""
   override-compile-option = ""
   link-option = ""
