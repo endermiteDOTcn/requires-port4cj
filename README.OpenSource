@@ -4,7 +4,7 @@
     "License": "MIT",
     "License File": "requires-port/LICENSE",
     "Version Number": "1.0.0",
-    "Owner": "endermite (endermite@endermite.cn)",
+    "Owner": "endermite (endermite@endermite.cn), xuejie20041108, gcw_kMd990Oo",
     "Upstream URL": "https://github.com/unshiftio/requires-port",
     "Source URL": "https://github.com/unshiftio/requires-port/archive/07e8e8298f892243734d695e884a78a56e3dccb9.tar.gz",
     "Description": "Pure Cangjie port of requires-port 1.0.0 (commit 07e8e8298f892243734d695e884a78a56e3dccb9) to determine whether a URL protocol requires an explicit port. The original JavaScript files under requires-port/ are retained strictly for provenance and differential verification.",
