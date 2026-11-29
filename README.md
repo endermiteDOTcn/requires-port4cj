@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="release" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="release" src="https://img.shields.io/badge/release-v0.1.0-brightgreen" style="display: inline-block;" />
 <img alt="cjc" src="https://img.shields.io/badge/cjc-v1.0.5%2B-brightgreen" style="display: inline-block;" />
 <img alt="cjcov" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
 <img alt="state" src="https://img.shields.io/badge/state-%E5%AD%B5%E5%8C%96-brightgreen" style="display: inline-block;" />
@@ -25,7 +25,7 @@
 ### 项目计划
 
 - **已完成**：完成 `requires-port` 1.0.0 行为对齐实现、9 项原生单测、八种子上游差分验证（零差异）、Windows x86_64 / Linux x86_64 / Linux AArch64 六版 SDK 兼容性验证，以及仓颉中心仓 `requires_port` 1.0.0 制品发布。
-- **当前阶段**：推进 Cangjie-TPC 社区收录评审（如孵化期需采用 `<1.0.0` 版本号策略，将按社区评审意见在 TPC 主线发布对应孵化版本）。
+- **当前阶段**：按 Cangjie-TPC 毕业前版本号 `<1.0.0` 规范将本项目孵化版本定为 `0.1.0`（移植行为对齐上游 `requires-port 1.0.0`），推进 Cangjie-TPC 社区收录评审。
 - **后续维护**：随新版本仓颉 SDK 持续验证兼容性；跟踪上游安全通告与社区 issue，按需补充 OpenHarmony/HarmonyOS 真机及 macOS 验证。
 
 ## 项目架构
