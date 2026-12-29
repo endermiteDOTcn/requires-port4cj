@@ -24,9 +24,9 @@
 
 ### 项目计划
 
-- **已完成**：完成 `requires-port` 1.0.0 行为对齐实现、9 项原生单测、八种子上游差分验证（零差异）、Windows x86_64 / Linux x86_64 / Linux AArch64 六版 SDK 兼容性验证，以及仓颉中心仓 `requires_port` 1.0.0 制品发布。
+- **已完成**：完成 `requires-port` 1.0.0 行为对齐实现、9 项原生单测、八种子上游差分验证（零差异）、Windows x86_64 / Linux x86_64 / Linux AArch64 / macOS ARM64 六版 SDK 兼容性验证，以及仓颉中心仓 `requires_port` 1.0.0 制品发布。
 - **当前阶段**：按 Cangjie-TPC 毕业前版本号 `<1.0.0` 规范将本项目孵化版本定为 `0.1.0`（移植行为对齐上游 `requires-port 1.0.0`），推进 Cangjie-TPC 社区收录评审。
-- **后续维护**：随新版本仓颉 SDK 持续验证兼容性；跟踪上游安全通告与社区 issue，按需补充 OpenHarmony/HarmonyOS 真机及 macOS 验证。
+- **后续维护**：随新版本仓颉 SDK 持续验证兼容性；跟踪上游安全通告与社区 issue，按需补充 OpenHarmony/HarmonyOS 真机验证。
 
 ## 项目架构
 
@@ -151,7 +151,8 @@ false
 
 - **最低 SDK 版本**：`cjc-version = "1.0.5"`；使用中心仓依赖声明建议 SDK `1.1.0` 及以上。
 - **已验证平台与 SDK**：Windows x86_64、Linux x86_64（Ubuntu / WSL2）与 Linux AArch64（Ubuntu 24.04.5 chroot），覆盖 SDK `1.0.5 / 1.1.0 / 1.1.3 / 1.1.5 / 1.2.0 / 1.2.1`（release/debug 构建、9/9 单测、示例、双库消费端及八种子零差异对照）。
-- **未验证范围**：尚未实测 macOS、OpenHarmony/HarmonyOS 真机及跨 SDK 二进制混用。
+- **[macOS ARM64 实机回归](doc/validation.md#macos-arm64)** 覆盖上述六版 SDK，使用 Apple ld 和 `-no_fixup_chains`。两种模式共执行 108 次单测，八种子共 574,560 次比较，零差异。
+- **未验证范围**：尚未实测 OpenHarmony/HarmonyOS 真机及跨 SDK 二进制混用。
 - **行为与维护边界**：端口与协议匹配严格对齐上游 `requires-port 1.0.0`（包括大小写敏感、空端口/NaN/非法字符串返回 `false`、负数/越界值沿用上游规则）。上游仓库最后提交时间为 2023-01 且无公开高危漏洞，后续仓颉移植版本由本仓库维护者独立维护。
 
 ## 开源协议

@@ -1,6 +1,46 @@
 # SDK 兼容性验证
 
-本报告区分 2026-11-14 的完整历史矩阵与 2026-11-16 的四环境端点复验，两轮均未发现需要修改生产逻辑的 SDK 兼容性问题。本轮未重新执行中间四个 SDK 的完整矩阵。日期、源码摘要及结果见 [机器结果](validation-results.json)。
+<a id="macos-arm64"></a>
+
+## macOS ARM64 实机回归（2026-12-29）
+
+在 Apple M5、macOS 27.3.1（26C91）上从提交 [799a088](https://github.com/endermiteDOTcn/requires-port4cj/commit/799a088377fff38cb3e3b4eef01ef501aafc5914) 独立构建本库。六个官方 Mac aarch64 SDK 分别核验 SHA-256，隔离源码、SDK、HOME、CJPM_HOME 和构建产物。每版 cjc、cjpm 版本与 SDK 一致，编译目标为 `aarch64-apple-darwin`。
+
+| SDK | release 单测 | debug 单测 | 两种模式示例 | 八种子比较 |
+| --- | --- | --- | --- | --- |
+| 1.0.5 | 9/9 | 9/9 | 通过 | 95,760 |
+| 1.1.0 | 9/9 | 9/9 | 通过 | 95,760 |
+| 1.1.3 | 9/9 | 9/9 | 通过 | 95,760 |
+| 1.1.5 | 9/9 | 9/9 | 通过 | 95,760 |
+| 1.2.0 | 9/9 | 9/9 | 通过 | 95,760 |
+| 1.2.1 | 9/9 | 9/9 | 通过 | 95,760 |
+
+- 每版两种模式均通过构建、全量单测和 `examples/basic`，示例均为 Mach-O arm64。共 108 次单测执行，零失败、零跳过。
+- 每版 release 运行 8 个显式种子，每种子 11,970 次比较，合计 574,560 次，零差异。生成的仓颉测试源码摘要与 [Linux ARM64 记录](https://github.com/endermiteDOTcn/url-parse4cj/blob/143d4ed997e5fd28bfaf377959b02a504ce1f23d/doc/validation-linux-arm64.json) 一致。另测默认值、前导零及 84 次非法输入拒绝，不计入八种子合计。
+- 使用 macOS 27.3 SDK、Apple ld 27200 和 `-no_fixup_chains`。此前双库回归中 1.0.5 内置 LLD 无法解析 `arm64e.x1`，Apple ld 默认模式遇到指针对齐错误。脚本仅在临时 SDK 中切换链接器，仍有对齐警告。未修改原测试或系统设置。
+- 此表只涵盖 port 源码。双库消费工程见 [URL 集成回归](https://github.com/endermiteDOTcn/url-parse4cj/blob/95e7e93550bd6a718327a240150b31b69150961e/doc/validation.md#macos-arm64)。本次未重新打包、发布或验证 HarmonyOS 真机。
+
+### 复现六版
+
+在 Apple Silicon 上准备 Command Line Tools、Python 3.10+ 和 Node.js（实测 Python 3.15.3、Node.js 26.15.0）。在包含受测提交的完整仓库根目录执行。脚本使用[官方 SDK 下载地址和摘要](../scripts/macos/sdk.json)，每版在新目录内保存 `logs/environment.json`、`steps.json`、`corpora.json` 和命令输出。[逐版摘要](macos-arm64-results.tsv)
+
+```bash
+set -e
+verify="$PWD/scripts/macos/verify.py"
+export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+cd "$(mktemp -d)"
+pwd
+for v in 1.0.5 1.1.0 1.1.3 1.1.5 1.2.0 1.2.1
+do
+    url=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]]["url"])' "$(dirname "$verify")/sdk.json" "$v")
+    curl --proto '=https' -fSL --retry 3 "$url" -o "$v.tar.gz"
+    python3 "$verify" "$v" "$v.tar.gz"
+done
+```
+
+## 2026-11-14 至 11-16 历史验证
+
+以下记录区分 2026-11-14 的完整历史矩阵与 2026-11-16 的四环境端点复验，两轮均未发现需要修改生产逻辑的 SDK 兼容性问题。本轮未重新执行中间四个 SDK 的完整矩阵。日期、源码摘要及结果见 [机器结果](validation-results.json)。
 
 ## 历史矩阵：2026-11-14
 
@@ -86,12 +126,12 @@ done
 
 Windows 单测框架使用本机 TCP；若执行环境禁止该通信并报 `SocketException 10013`，需要在允许本机通信的环境重跑，不能将该次失败计为库测试通过。
 
-## 打包与验证范围
+## 2026 年 11 月打包与验证范围
 
 2026-11-14 的最终源码包已在 SDK 1.2.1 下通过默认 `cjpm bundle`，未跳过测试或 lint；解包后的构建、9 个单测、独立示例和 11,970 次默认种子比较均通过。该历史结果只绑定当时的包与源码摘要，不代表本轮最终包已验收。
 
 本轮须在源码和文档冻结后重新打包，并核对包内容、包 SHA-256 及解包后的构建、单测、示例和默认种子对照。最终包的验证结果、命令日志和哈希由外部收据及 PR 正文记录，避免文档包含其所在包的自引用摘要。
 
-静态检查需保留真实诊断等级；默认 bundle 通过不能表述为零诊断。URL 集成库当前仍使用本地路径依赖，其中心仓打包约束不影响本库已测的源码调用行为；发布前须使用真实包身份并重新验证依赖消费。本轮未执行中心仓发布。
+静态检查需保留真实诊断等级；默认 bundle 通过不能表述为零诊断。URL 集成库当时使用本地路径依赖，其中心仓打包约束不影响本库已测的源码调用行为；发布前须使用真实包身份并重新验证依赖消费。本轮未执行中心仓发布。
 
-结论限于列出的 SDK 下重新从源码构建；Linux 证据来自 WSL2。未实测 macOS、ARM、OpenHarmony/HarmonyOS 设备或跨 SDK 产物混合链接，未完成中心仓服务端验收。
+11 月 14 日和 16 日的结果限于表中平台的源码构建，Linux x86_64 证据来自 WSL2。两轮均未覆盖 ARM、macOS、OpenHarmony/HarmonyOS 设备、跨 SDK 产物混合链接或中心仓服务端验收。
